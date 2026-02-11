@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Nubecita ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(to top, #ff758c, #ff7eb3);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family: 'Arial', sans-serif;
+    text-align:center;
+}
+
+.contenedor{
+    z-index:2;
+    color:white;
+}
+
+h1{
+    font-size:3em;
+    margin:0;
+    animation: latido 1.5s infinite;
+}
+
+p{
+    font-size:1.8em;
+    margin-top:10px;
+    animation: aparecer 3s infinite alternate;
+}
+
+@keyframes latido{
+    0%{ transform: scale(1);}
+    25%{ transform: scale(1.1);}
+    50%{ transform: scale(1);}
+    75%{ transform: scale(1.1);}
+    100%{ transform: scale(1);}
+}
+
+@keyframes aparecer{
+    from{ opacity:0.7;}
+    to{ opacity:1;}
+}
+
+.corazon{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform: rotate(45deg);
+    animation: flotar 6s linear infinite;
+}
+
+.corazon::before,
+.corazon::after{
+    content:'';
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+}
+
+.corazon::before{
+    top:-10px;
+    left:0;
+}
+
+.corazon::after{
+    left:-10px;
+    top:0;
+}
+
+@keyframes flotar{
+    0%{
+        bottom:-10%;
+        opacity:1;
+        transform: translateX(0) rotate(45deg);
+    }
+    100%{
+        bottom:110%;
+        opacity:0;
+        transform: translateX(100px) rotate(45deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h1>Feliz San Valentín ❤️</h1>
+    <p id="mensaje">Fernanda 💕</p>
+    <p>Te amo con todo mi corazón, mi Nubecita hermosa ☁️💖</p>
+</div>
+
+<script>
+const nombres = ["Fernanda 💕", "Mi Nubecita ☁️💖"];
+let indice = 0;
+
+setInterval(() => {
+    indice = (indice + 1) % nombres.length;
+    document.getElementById("mensaje").textContent = nombres[indice];
+}, 2000);
+
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (Math.random()*3+3) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },6000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
